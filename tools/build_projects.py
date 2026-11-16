@@ -13,7 +13,7 @@ from project_content import CONTENT
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lastie-folio.ru"
-LASTMOD = "2026-11-13"
+LASTMOD = "2026-11-16"
 SHOTS = Path(os.environ.get("PORTFOLIO_SHOTS", ROOT.parent))  # parent holds the project folders
 SHOT_FILES = {
     "levelseed": "levelseed/screenshots/levelseed.png",
@@ -196,6 +196,8 @@ def sitemap(projects):
         ru, en = f"/projects/{p['id']}/", f"/en/projects/{p['id']}/"
         rows.append(entry(ru, en, ru))
         rows.append(entry(ru, en, en))
+    for p in projects:
+        rows.append(f'<url><loc>{p["url"]}</loc><lastmod>{LASTMOD}</lastmod></url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(rows) + "\n</urlset>\n")
