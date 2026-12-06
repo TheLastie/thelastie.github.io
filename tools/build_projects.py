@@ -60,7 +60,7 @@ def make_thumbs(projects):
 
 COPY = {
     "ru": {
-        "lang": "ru", "locale": "ru_RU", "prefix": "", "home": "/", "dev": "/programming.html",
+        "lang": "ru", "locale": "ru_RU", "prefix": "", "home": "/", "dev": "/programming/",
         "dev_name": "Разработка", "all": "Все проекты", "open": "Открыть проект", "source": "Исходный код",
         "who": "Для кого", "what": "Что делает", "result": "Что получаете", "limits": "Ограничения",
         "other": "Другие проекты", "switch": "EN", "switch_label": "English version", "skip": "К содержимому",
@@ -70,7 +70,7 @@ COPY = {
         "footer": "ФОТОГРАФИЯ × ПРОГРАММИРОВАНИЕ", "top": "Наверх ↑",
     },
     "en": {
-        "lang": "en", "locale": "en_US", "prefix": "/en", "home": "/en/", "dev": "/en/programming.html",
+        "lang": "en", "locale": "en_US", "prefix": "/en", "home": "/en/", "dev": "/en/programming/",
         "dev_name": "Development", "all": "All projects", "open": "Open the project", "source": "Source code",
         "who": "Who it is for", "what": "What it does", "result": "What you get", "limits": "Limits",
         "other": "Other projects", "switch": "RU", "switch_label": "Русская версия", "skip": "Skip to content",
@@ -156,7 +156,7 @@ def render(p, lang, projects):
 <body class="project-page">
 <a class="skip" href="#main">{c['skip']}</a>
 <header class="header">{BRAND.format(home=c['home'])}
-<nav aria-label="{c['nav']}"><a class="direction-tab" href="{c['prefix']}/photo.html"><span><b>Satellite</b><small>{c['photo']}</small></span></a><a class="direction-tab" href="{c['dev']}" aria-current="page"><span><b>Lastie</b><small>{c['dev_name']}</small></span></a></nav>
+<nav aria-label="{c['dev_name']}"><a class="direction-tab" href="{c['dev']}#work"><span><b>{c['dev_name']}</b><small>{c['all']}</small></span></a></nav>
 <a class="language-switch" href="{switch}" lang="{'en' if lang == 'ru' else 'ru'}" hreflang="{'en' if lang == 'ru' else 'ru'}" aria-label="{c['switch_label']}">{c['switch']}</a>
 <a class="header-contact" href="https://t.me/MainBurns" target="_blank" rel="noopener">{c['contact']} <span>↗</span></a></header>
 <main id="main" class="wrap pp">
@@ -172,14 +172,14 @@ def render(p, lang, projects):
 </section>
 <section class="pp-more"><h2>{c['other']}</h2><ul>{others}</ul><p><a href="{c['dev']}#web-lab">{c['all']} →</a></p></section>
 </main>
-<footer class="wrap">{BRAND.format(home=c['home'])}<span>{c['footer']}</span><span>© 2026 LASTIE</span><a href="#">{c['top']}</a></footer>
+<footer class="wrap">{BRAND.format(home=c['home'])}<a href="{c['home']}">{'Все разделы' if lang == 'ru' else 'All sections'} ↗</a><span>© 2026 LASTIE</span><a href="#">{c['top']}</a></footer>
 </body></html>
 """
 
 
 def sitemap(projects):
     static = [
-        ("/", "/en/"), ("/photo.html", "/en/photo.html"), ("/programming.html", "/en/programming.html"),
+        ("/", "/en/"), ("/photo/", "/en/photo/"), ("/programming/", "/en/programming/"),
     ]
     rows = []
 
@@ -208,7 +208,7 @@ START, END = "<!--project-index:start-->", "<!--project-index:end-->"
 
 def inject_index(projects):
     """Add a crawlable list of project pages to the programming pages (idempotent)."""
-    for lang, path in (("ru", "programming.html"), ("en", "en/programming.html")):
+    for lang, path in (("ru", "programming/index.html"), ("en", "en/programming/index.html")):
         c = COPY[lang]
         f = ROOT / path
         t = f.read_text(encoding="utf-8")

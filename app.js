@@ -21,7 +21,7 @@ function openProject(id,capture=false){
   const heading=document.createElement('h3');heading.textContent='Что внутри';content.append(heading);
   const list=document.createElement('ul');for(const point of p.points){const li=document.createElement('li');li.textContent=point;list.append(li)}content.append(list);
   const tags=document.createElement('div');tags.className='tags';for(const tag of p.tags){const span=document.createElement('span');span.textContent=tag;tags.append(span)}content.append(tags);
-  if(capture){const image=document.createElement('img');image.src=(document.documentElement.lang==='en'?'../':'')+'voxel-capture.gif';image.alt='Оригинальная запись раннего эксперимента контакта лезвия и дерева из репозитория Voxel-sim';content.append(image);const note=document.createElement('p');note.textContent='Оригинальная запись раннего прототипа контакта. Полное отделение образца здесь не демонстрируется.';content.append(note);}
+  if(capture){const image=document.createElement('img');image.src='/voxel-capture.gif';image.alt='Оригинальная запись раннего эксперимента контакта лезвия и дерева из репозитория Voxel-sim';content.append(image);const note=document.createElement('p');note.textContent='Оригинальная запись раннего прототипа контакта. Полное отделение образца здесь не демонстрируется.';content.append(note);}
   const warning=document.createElement('p');warning.className='dialog-warning';warning.textContent=p.limit;content.append(warning);
   const link=document.createElement('a');link.href=p.url;link.target='_blank';link.rel='noopener';link.className='button dark';link.textContent='Исходники и документация ↗';content.append(link);
   dialog.showModal();dialog.scrollTop=0;

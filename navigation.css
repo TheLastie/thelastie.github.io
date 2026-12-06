@@ -11,3 +11,14 @@ html[data-transition-direction="photo"]::view-transition-old(root){animation:sid
 @media(prefers-reduced-motion:reduce){html[data-transition-direction]::view-transition-old(root),html[data-transition-direction]::view-transition-new(root){animation:none}}
 
 .language-switch{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:24px;font:700 10px var(--mono);letter-spacing:.04em;color:var(--ink);transition:background .2s,color .2s}.language-switch:hover{background:var(--ink);color:var(--paper)}.local-note{margin:12px 0 18px;text-align:right;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.language-switch:focus-visible{outline:2px solid var(--orange);outline-offset:3px}@media(max-width:720px){.language-switch{margin-left:auto}.local-note{margin:0 0 14px;text-align:left}}
+
+/* Navigation is document-to-document; there is no section prefetch/router. */
+@view-transition{navigation:auto}
+html[data-section="photo"]::view-transition-new(root){animation:side-new-right .42s cubic-bezier(.22,.61,.36,1) both}
+html[data-section="programming"]::view-transition-new(root){animation:side-new-left .42s cubic-bezier(.22,.61,.36,1) both}
+.section-hub{display:inline-flex;align-items:center;gap:.45em;flex:none;color:inherit;font:inherit;text-decoration:none}
+.section-hub>span:first-child{font-size:1.2em;line-height:1}
+.section-hub:hover,.section-home:hover{text-decoration:underline}
+section[id],main[id]{scroll-margin-top:6rem}
+@media(max-width:720px){.section-hub-label{display:none}.section-hub{min-width:36px;min-height:44px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html[data-section]::view-transition-new(root),html[data-section]::view-transition-old(root){animation:none}}

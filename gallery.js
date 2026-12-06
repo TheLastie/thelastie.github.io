@@ -5,7 +5,6 @@ const lifetime=new AbortController();
 let themeFrame=0;
 const triggers=[...document.querySelectorAll('[data-photo]')];
 const items=[...document.querySelectorAll('.photo-item')];
-const assetPrefix=document.documentElement.lang==='en'?'../':'';
 const originals=['photos/original/hedgehog.png','photos/original/tower.jpg','photos/original/forest.jpg','photos/original/lantern.jpg','photos/original/dog.jpg','photos/original/tree.jpg'];
 const galleryImages=[...document.querySelectorAll('.photo-item img, .satellite-cover>img')];
 function markPhotoState(image,failed){
@@ -28,7 +27,7 @@ function showPhoto(index){
  const source=items[current].querySelector('img');const image=viewerImage;viewer.classList.toggle('image-missing',source.complete&&!source.naturalWidth);image.src=source.currentSrc||source.src;image.alt=source.alt;
  document.querySelector('#viewer-counter').textContent=`${String(current+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
  document.querySelector('#viewer-title').textContent=items[current].querySelector('figcaption>span').textContent;
- document.querySelector('#viewer-original').href=assetPrefix+originals[current];
+ document.querySelector('#viewer-original').href='/' + originals[current];
 }
 triggers.forEach(button=>button.addEventListener('click',()=>{showPhoto(Number(button.dataset.photo));viewer.showModal();}));
 document.querySelector('#viewer-prev').addEventListener('click',()=>showPhoto(current-1));

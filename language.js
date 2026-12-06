@@ -1,10 +1,10 @@
 (()=>{
  const knownCisBrowserLanguages=/^(ru|be|kk|ky|uz|tg|hy|az)(-|$)/i;
- const cleanPath=path=>path==='/'?'/index.html':path;
+ const cleanPath=path=>path.replace(/index\.html$/, '');
  const path=cleanPath(location.pathname);
  const isEnglish=path.startsWith('/en/');
  const originalPath=isEnglish?path.slice(3):path;
- const supported=['/index.html','/photo.html','/programming.html'];
+ const supported=['/','/photo/','/programming/'];
  const chosen=(()=>{try{return localStorage.getItem('lastie-language')}catch{return null}})();
  if(!chosen&&!isEnglish&&supported.includes(originalPath)){
    const primary=(navigator.languages&&navigator.languages[0])||navigator.language||'en';

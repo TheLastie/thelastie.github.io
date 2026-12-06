@@ -48,6 +48,13 @@
     viewToggle.title = phoneMode ? copy.showWide : copy.showPhone;
   }
 
+  function previewURL(project) {
+    const localFolders = { 'levelseed': 'levelseed', 'pathfinding-visualizer': 'pathfinding-visualizer', 'branchbook': 'branchbook', 'photo-terrain': 'photo-terrain', 'tonal': 'photo-palette', 'exposure-lab': 'exposure-calculator', 'pixel-animation-studio': 'pixel-animation-studio', 'plant-growth': 'plant-growth', 'waymark': 'Waymark', 'waterline': 'waterline-lab', 'mendbook': 'mendbook', 'slatehouse': 'slatehouse' };
+    return ['localhost', '127.0.0.1'].includes(location.hostname) && localFolders[project.id]
+      ? new URL(`/${localFolders[project.id]}/`, location.origin).href
+      : project.url;
+  }
+
   function render() {
     const project = projects[activeIndex];
     section.dataset.project = project.id;
@@ -64,10 +71,7 @@
     }));
     counter.textContent = `${copy.number} ${String(activeIndex + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
     frame.title = `${project.name} — ${isEnglish ? 'interactive preview' : 'интерактивный предпросмотр'}`;
-    const localFolders = { 'levelseed': 'levelseed', 'pathfinding-visualizer': 'pathfinding-visualizer', 'branchbook': 'branchbook', 'photo-terrain': 'photo-terrain', 'tonal': 'photo-palette', 'exposure-lab': 'exposure-calculator', 'pixel-animation-studio': 'pixel-animation-studio', 'plant-growth': 'plant-growth', 'waymark': 'Waymark', 'waterline': 'waterline-lab', 'mendbook': 'mendbook', 'slatehouse': 'slatehouse' };
-    const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) && localFolders[project.id]
-      ? new URL(`../${localFolders[project.id]}/`, location.href).href
-      : project.url;
+    const localPreview = previewURL(project);
     if (frame.src !== localPreview) {
       frame.style.height = '';
       screen.style.height = '';
@@ -101,7 +105,7 @@
     tabs.append(tab);
   });
   section.querySelector('.lab-fallback')?.setAttribute('hidden', '');
-  section.querySelector('[data-lab-reload]').addEventListener('click', () => { frame.src = 'about:blank'; requestAnimationFrame(() => { frame.src = projects[activeIndex].url; }); });
+  section.querySelector('[data-lab-reload]').addEventListener('click', () => { frame.src = 'about:blank'; requestAnimationFrame(() => { frame.src = previewURL(projects[activeIndex]); }); });
   viewToggle.addEventListener('click', () => {
     phoneMode = !phoneMode;
     updateViewToggle();
