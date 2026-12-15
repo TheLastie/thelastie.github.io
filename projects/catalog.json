@@ -1,0 +1,157 @@
+[
+  {
+    "id": "photo-terrain",
+    "name": "Photo Terrain",
+    "repo": "photo-terrain",
+    "group": "web",
+    "category": {
+      "ru": "3D-графика",
+      "en": "3D graphics"
+    },
+    "summary": {
+      "ru": "Из фотографии в рельеф для 3D-печати. Каждый пиксель задаёт высоту поверхности.",
+      "en": "Turn a photograph into a printable relief. Pixel brightness sets the height of the surface."
+    },
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "STL / OBJ"
+    ],
+    "body": {
+      "ru": "Браузер считывает яркость фотографии и строит по ней сетку из 72 × 56 точек. Поворот модели, режим уклона и горизонтали помогают увидеть перепады высот.",
+      "en": "The browser samples the brightness of a photograph onto a 72 × 56 grid. Rotate the model, inspect slopes and trace contours to see how the surface changes."
+    },
+    "result": {
+      "ru": "Для игры можно забрать карту высот в PNG или сетку в OBJ. Для печати задайте ширину и толщину основания, затем сохраните замкнутую модель в STL.",
+      "en": "Export a PNG height map or an OBJ mesh for a game. For printing, choose a width and base thickness, then save a closed STL model."
+    },
+    "limit": {
+      "ru": "Светлые участки поднимаются выше тёмных. Поэтому тень на снимке станет впадиной, даже если исходный объект плоский.",
+      "en": "Bright areas rise above dark ones. A shadow creates a hollow even if the original object is flat."
+    }
+  },
+  {
+    "id": "voxel-physics",
+    "name": "Voxel Physics Lab",
+    "repo": "Voxel-sim",
+    "group": "research",
+    "category": {
+      "ru": "Физика материалов",
+      "en": "Material simulation"
+    },
+    "summary": {
+      "ru": "Как меняется прочность модели древесины, если повернуть волокна?",
+      "en": "How does the strength of a wood model change when you turn the grain?"
+    },
+    "stack": [
+      "Rust",
+      "wgpu",
+      "winit"
+    ],
+    "body": {
+      "ru": "Модель состоит из вокселей со связями между соседями. У каждого участка есть направление волокон. От него зависят жёсткость и предел нагрузки каждой связи.",
+      "en": "Voxels are connected to their neighbours. A local grain direction determines the stiffness and load limit of each bond."
+    },
+    "result": {
+      "ru": "В тесте на сетке 10 × 10 × 10 отношение усилий вдоль и поперёк волокон составило 39,46 при растяжении и 32,54 при сжатии. Условия и параметры опыта приведены в репозитории.",
+      "en": "In the 10 × 10 × 10 test, parallel-to-transverse force ratios were 39.46 in tension and 32.54 in compression. The repository documents the test conditions."
+    },
+    "limit": {
+      "ru": "Это результаты численной модели с заданными параметрами. Для сравнения с конкретной породой дерева нужна калибровка.",
+      "en": "These numbers describe a numerical model with illustrative inputs. A particular species of wood requires calibration."
+    }
+  },
+  {
+    "id": "levelseed",
+    "name": "LevelSeed",
+    "repo": "levelseed",
+    "group": "web",
+    "category": {
+      "ru": "Процедурная генерация",
+      "en": "Procedural generation"
+    },
+    "summary": {
+      "ru": "Создайте подземелье, пройдите его и поделитесь той же картой по ссылке.",
+      "en": "Generate a dungeon, play through it and share the same map with a link."
+    },
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "BSP"
+    ],
+    "body": {
+      "ru": "Три алгоритма строят уровни разной структуры. Разбиение пространства даёт комнаты, клеточный автомат формирует пещеры, а случайное блуждание прокладывает коридоры.",
+      "en": "Three algorithms give maps distinct structures. Binary space partitioning produces rooms, cellular automata shape caves, and a random walk carves corridors."
+    },
+    "result": {
+      "ru": "При тех же настройках и зерне генератор повторит уровень. Его можно пройти в браузере или выгрузить как PNG и JSON с сеткой тайлов.",
+      "en": "The same seed and settings reproduce the same level. Play in the browser or export a PNG image and JSON tile grid."
+    },
+    "limit": {
+      "ru": "Генератор расставляет объекты по правилам. Сложность и темп конкретного уровня проверяются в прохождении.",
+      "en": "Object placement follows rules. Playtesting still determines whether the pacing and difficulty work."
+    }
+  },
+  {
+    "id": "offlineref",
+    "name": "OfflineRef",
+    "repo": "Droid-llm-helper",
+    "group": "research",
+    "category": {
+      "ru": "Поиск по документам",
+      "en": "Document retrieval"
+    },
+    "summary": {
+      "ru": "Android-справочник находит ответы в личных документах без подключения к сети.",
+      "en": "An Android reference app that searches personal documents without a network connection."
+    },
+    "stack": [
+      "Kotlin",
+      "SQLite",
+      "llama.cpp"
+    ],
+    "body": {
+      "ru": "Приложение распознаёт сканы и разбивает PDF и текстовые документы на фрагменты. Поиск находит подходящие отрывки, а модель Qwen запускается прямо на телефоне.",
+      "en": "The app recognises scanned pages and divides PDF and text files into passages. Search retrieves relevant passages, and a Qwen model runs on the phone."
+    },
+    "result": {
+      "ru": "Ответ можно проверить по источнику. В дословном режиме справочник сразу показывает текст из документа и обходит генерацию.",
+      "en": "Check an answer against its source. In verbatim mode the reader returns the passage directly and skips generation."
+    },
+    "limit": {
+      "ru": "Для первой загрузки модели понадобится интернет и около 1,9 ГБ свободного места. Скорость ответа зависит от устройства.",
+      "en": "The first model download requires a network connection and about 1.9 GB of storage. Response speed depends on the device."
+    }
+  },
+  {
+    "id": "pixel-animation-studio",
+    "name": "Pixel Motion Studio",
+    "repo": "pixel-animation-studio",
+    "group": "web",
+    "category": {
+      "ru": "Пиксельная анимация",
+      "en": "Pixel animation"
+    },
+    "summary": {
+      "ru": "Рисуйте спрайты по кадрам и выгружайте анимацию с прозрачным фоном.",
+      "en": "Draw sprites frame by frame and export animations with transparency."
+    },
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "GIF / PNG"
+    ],
+    "body": {
+      "ru": "Редактор показывает полупрозрачный предыдущий кадр под текущим. Кадры можно двигать на шкале времени и сразу смотреть цикл с выбранной частотой.",
+      "en": "The editor shows a translucent copy of the previous frame behind the current drawing. Reorder frames on a timeline and preview a loop at the chosen speed."
+    },
+    "result": {
+      "ru": "Собственный кодировщик собирает GIF в браузере. Для игрового движка есть лист спрайтов в PNG и JSON с координатами, длительностью и точкой опоры каждого кадра.",
+      "en": "A built-in encoder creates GIFs in the browser. Game engines can use a PNG sprite sheet plus JSON with coordinates, timing and a pivot for each frame."
+    },
+    "limit": {
+      "ru": "До 24 кадров с холстом до 128 × 128 пикселей. Для длинных сцен и многослойной композиции нужен другой редактор.",
+      "en": "Up to 24 frames on a canvas of up to 128 × 128 pixels. Longer sequences and layered compositions need a different editor."
+    }
+  }
+]

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfflineRef — Offline document search on Android | Lastie</title>
+<meta name="google-site-verification" content="L6vS60ta-8FroO0rqeeYn3WgUXNIAtUQ_voy6eboULU">
+<meta name="description" content="Search PDFs, scans and notes offline on Android. Learn how OfflineRef recognises text, indexes it with SQLite and links each result to its source.">
+<meta name="author" content="Mikhail Bedrin"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#101219">
+<meta name="geo.region" content="RU-BA"><meta name="geo.placename" content="Уфа, Республика Башкортостан">
+<link rel="canonical" href="https://lastie-folio.ru/en/projects/offlineref/">
+<link rel="alternate" hreflang="ru" href="https://lastie-folio.ru/projects/offlineref/"><link rel="alternate" hreflang="en" href="https://lastie-folio.ru/en/projects/offlineref/">
+<link rel="alternate" hreflang="x-default" href="https://lastie-folio.ru/projects/offlineref/">
+<meta property="og:url" content="https://lastie-folio.ru/en/projects/offlineref/"><meta property="og:title" content="OfflineRef — Offline document search on Android | Lastie">
+<meta property="og:locale" content="en_US"><meta property="og:type" content="website">
+<meta property="og:description" content="Search PDFs, scans and notes offline on Android. Learn how OfflineRef recognises text, indexes it with SQLite and links each result to its source."><meta property="og:image" content="https://lastie-folio.ru/projects/art/offlineref.webp">
+<meta property="og:site_name" content="Mikhail Bedrin · Satelite &amp; Lastie">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image:type" content="image/webp"><meta property="og:image:alt" content="Project illustration for OfflineRef">
+<meta property="og:image:width" content="1304"><meta property="og:image:height" content="726">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OfflineRef — Offline document search on Android | Lastie"><meta name="twitter:description" content="Search PDFs, scans and notes offline on Android. Learn how OfflineRef recognises text, indexes it with SQLite and links each result to its source.">
+<meta name="twitter:image" content="https://lastie-folio.ru/projects/art/offlineref.webp"><meta name="twitter:image:alt" content="Project illustration for OfflineRef">
+<link rel="icon" href="/lastie.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/folio.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://lastie-folio.ru/#mikhail-bedrin","name":"Mikhail Bedrin","alternateName":["Satelite","Lastie"],"jobTitle":["Photographer","Software developer"],"address":{"@type":"PostalAddress","addressLocality":"Ufa","addressRegion":"Bashkortostan","addressCountry":"RU"},"url":"https://lastie-folio.ru/en/","sameAs":["https://github.com/TheLastie","https://vk.ru/satelitus","https://t.me/satelitus","https://t.me/MainBurns","https://x.com/Satelituss"]},{"@type":"WebSite","@id":"https://lastie-folio.ru/#website","url":"https://lastie-folio.ru/","name":"Mikhail Bedrin","alternateName":"Satelite & Lastie","inLanguage":["ru","en"],"publisher":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"}},{"@type":"WebPage","@id":"https://lastie-folio.ru/en/projects/offlineref/#page","url":"https://lastie-folio.ru/en/projects/offlineref/","name":"OfflineRef — Offline document search on Android | Lastie","description":"Search PDFs, scans and notes offline on Android. Learn how OfflineRef recognises text, indexes it with SQLite and links each result to its source.","inLanguage":"en","author":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"},"isPartOf":{"@id":"https://lastie-folio.ru/#website"},"image":"https://lastie-folio.ru/projects/art/offlineref.webp","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://lastie-folio.ru/projects/offlineref/#code","name":"OfflineRef","codeRepository":"https://github.com/TheLastie/Droid-llm-helper","programmingLanguage":"Kotlin","image":"https://lastie-folio.ru/projects/art/offlineref.webp","author":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"},"description":"An Android reference app that searches personal documents without a network connection."},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lastie-folio.ru/en/"},{"@type":"ListItem","position":2,"name":"Development","item":"https://lastie-folio.ru/en/programming/"},{"@type":"ListItem","position":3,"name":"OfflineRef","item":"https://lastie-folio.ru/en/projects/offlineref/"}]}}]}</script>
+<script defer src="/language.js?v=4"></script>
+</head>
+<body class="programming">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mobile-head"><a class="brand" href="/en/"><img data-lastie class="monogram" src="/lastie.svg" width="102" height="116" alt="" aria-hidden="true"><span>Mikhail Bedrin</span></a><span><a class="language-switch" href="/projects/offlineref/" lang="ru">RU</a><button type="button" id="menu-open" aria-label="Menu" title="Menu" aria-controls="rail" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button></span></header>
+<div id="shade" hidden></div>
+<aside id="rail" class="rail" aria-label="Navigation">
+ <div class="identity"><a class="brand" href="/en/"><img data-lastie class="monogram" src="/lastie.svg" width="102" height="116" alt="" aria-hidden="true"><span>Mikhail<br>Bedrin</span></a><button type="button" id="menu-close" aria-label="Close" title="Close" ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <p>Photographer and developer</p><div class="location"><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg> Ufa<span>·</span><time data-time></time></div></div>
+ <nav class="sections">
+  <a class="overview-link" href="/en/">Selected work</a>
+  <div class="chapter"><a class="chapter-head" href="/en/photo/">Photography<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="topics"><a href="/en/photo/?group=animals" data-section="animals"><span>Animals</span><small>03</small></a><a href="/en/photo/?group=city" data-section="city"><span>City</span><small>02</small></a><a href="/en/photo/?group=woods" data-section="woods"><span>Forest details</span><small>02</small></a></div></div>
+  <div class="chapter"><a class="chapter-head" href="/en/programming/" aria-current="page">Development<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="topics"><a href="/en/programming/?group=web" data-section="web"><span>Web apps</span><small>03</small></a><a href="/en/programming/?group=research" data-section="research"><span>Engineering</span><small>02</small></a></div></div>
+ </nav>
+ <div class="rail-end">
+  <button type="button" class="about-button" data-about>About and contact<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  <div class="socials"><a href="https://t.me/MainBurns" aria-label="Telegram" target="_blank" rel="noopener"><svg class="icon telegram" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 22 3l-4 18-7-5-4 3v-6l11-7L9 14l2 2"/></svg></a>
+   <a href="https://vk.ru/satelitus" target="_blank" rel="noopener" aria-label="VK">VK</a>
+   <a href="https://github.com/TheLastie" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-3.1.9-4-1.1-4-1.1-.6-1.6-1.6-2-1.6-2M15 22v-3.7c0-1-.3-1.6-.7-2 3.2-.4 6.7-1.6 6.7-7a5.6 5.6 0 0 0-1.5-3.9c.2-.5.7-1.9-.2-3.9 0 0-1.2-.4-4.1 1.5a15 15 0 0 0-6.4 0c-2.9-1.9-4.1-1.5-4.1-1.5-.9 2-.4 3.4-.2 3.9A5.6 5.6 0 0 0 3 9.3c0 5.4 3.5 6.6 6.7 7-.4.4-.7 1-.7 2v1.5"/></svg></a>
+   <a href="https://x.com/Satelituss" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+   <div class="langs"><b>EN</b><span>/</span><a class="language-switch" href="/projects/offlineref/" lang="ru">RU</a></div>
+  </div>
+ </div>
+</aside>
+<dialog id="about" aria-labelledby="about-title">
+ <button type="button" id="close-about" aria-label="Close" title="Close" ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <div class="about-image"></div>
+ <div class="about-copy"><h2 id="about-title">Mikhail Bedrin</h2>
+  <p>I live in Ufa. As Satelite I photograph the city, animals and the forests of Bashkortostan. As Lastie I build applications and graphics tools.</p>
+  <a href="https://t.me/satelitus" target="_blank" rel="noopener">Discuss a shoot <span>@satelitus <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+  <a href="https://t.me/MainBurns" target="_blank" rel="noopener">Discuss a project <span>@MainBurns <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+ </div>
+</dialog>
+<main class="case" id="main">
+ <div class="case-top"><a href="/en/programming/"><svg class="icon prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All projects</a><span>04 / 05</span></div>
+ <section class="case-hero">
+   <div class="case-copy">
+    <div class="kicker">Document retrieval</div><h1>OfflineRef</h1>
+    <p>An Android reference app that searches personal documents without a network connection.</p><div class="tags"><span>Kotlin</span><span>SQLite</span><span>llama.cpp</span></div>
+    <div class="actions"><a href="https://github.com/TheLastie/Droid-llm-helper" target="_blank" rel="noopener" class="details">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+   </div>
+   <div class="case-art"><div class="art offlineref" aria-hidden="true"><div class="books"><div></div><div></div><div></div><div><span>PDF</span>
+      <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 7h85M5 23h85M5 39h48M5 55h40M5 71h39"/></svg></div>
+      <svg class="lens" viewBox="0 0 100 100" fill="#befbdf61" stroke="#e2fff9" stroke-width="10"><circle cx="40" cy="40" r="32"/><path d="m63 63 31 31" stroke-linecap="round"/></svg></div></div></div>
+ </section>
+ <section class="case-content"><div class="reading"><div><h2>How it works</h2><p>The app recognises scanned pages and divides PDF and text files into passages. Search retrieves relevant passages, and a Qwen model runs on the phone.</p></div><div><h2>Result</h2><p>Check an answer against its source. In verbatim mode the reader returns the passage directly and skips generation.</p></div><div><h2>Limits</h2><p>The first model download requires a network connection and about 1.9 GB of storage. Response speed depends on the device.</p></div></div><div class="exhibit"><ol class="pipeline"><li><span>01</span><strong>Import</strong><p>PDF, TXT, Markdown</p></li><li><span>02</span><strong>OCR and indexing</strong><p>Tesseract · SQLite</p></li><li><span>03</span><strong>Retrieval</strong><p>Text and page references</p></li><li><span>04</span><strong>Optional generation</strong><p>Qwen2.5 · llama.cpp</p></li></ol></div></section>
+ <nav class="adjacent" aria-label="Other projects">
+  <a href="/en/projects/levelseed/"><svg class="icon prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>LevelSeed</a>
+  <a href="/en/projects/pixel-animation-studio/">Pixel Motion Studio<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </nav><footer><span>© Mikhail Bedrin · 2026</span><button type="button" data-about>Contact <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></footer>
+</main><script defer src="/art.js"></script></body></html>

@@ -1,0 +1,77 @@
+/* Each selection has a matte, an accent and an ivory-paper equivalent.
+   The picture element and its pixels are never tinted. */
+:root {--matte:#1c1613;--metal:#e7ba8d;--paper:#f5ebdc;--sepia:#865327;--shadow:#19120e}
+:root[data-tone=squirrel]{--matte:#121b15;--metal:#c2d595;--paper:#f0f3e5;--sepia:#496128;--shadow:#0c160e}
+:root[data-tone=hedgehog]{--matte:#221712;--metal:#f2b277;--paper:#f8eddd;--sepia:#874714;--shadow:#21150c}
+:root[data-tone=dog]{--matte:#20191b;--metal:#e4b7a3;--paper:#f7ede8;--sepia:#834b35;--shadow:#1b1218}
+:root[data-tone=tower]{--matte:#131928;--metal:#a7c7f5;--paper:#edf1fa;--sepia:#355884;--shadow:#0c1527}
+:root[data-tone=lantern]{--matte:#231c16;--metal:#f1ce97;--paper:#f8efde;--sepia:#805623;--shadow:#211912}
+:root[data-tone=forest]{--matte:#101c1a;--metal:#9dceae;--paper:#eaf3ea;--sepia:#315e4c;--shadow:#0b1c16}
+:root[data-tone=tree]{--matte:#241613;--metal:#f0a686;--paper:#f6e8df;--sepia:#863b26;--shadow:#22100b}
+:root[data-tone=lastie]{--matte:#0e1017;--metal:#a8b8ff;--shadow:#0c0e18}
+body.home,body.photo {
+  --bg:var(--matte);--ink:#f7f2e9;--muted:#c0bbb2;--accent:var(--metal);--dial-face:var(--matte);
+  --bar-bg:color-mix(in srgb,var(--bg) 95%,var(--accent));
+  --hair:color-mix(in srgb,var(--accent) 25%,transparent);
+  --soft:color-mix(in srgb,var(--accent) 13%,var(--bg));--ghost:color-mix(in srgb,var(--accent) 5%,transparent);
+  --vignette:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:dark;
+}
+:root[data-paper=ivory]:not([data-tone=lastie]) body:is(.home,.photo) {
+  --bg:var(--paper);--ink:#25231e;--muted:#625c55;--accent:var(--sepia);--dial-face:var(--paper);
+  --bar-bg:color-mix(in srgb,var(--bg) 94%,var(--accent));
+  --hair:color-mix(in srgb,var(--accent) 30%,transparent);
+  --soft:color-mix(in srgb,var(--accent) 11%,var(--bg));--ghost:color-mix(in srgb,var(--accent) 4%,transparent);
+  --vignette:color-mix(in srgb,var(--accent) 7%,transparent);--dev-link:#485d9a;color-scheme:light;
+}
+.home .rail{background-color:var(--bar-bg)}
+.home .active-mark{color:var(--accent)}
+:root:not([data-mark=lastie]) .home .active-mark .monogram,
+:root[data-mark=lastie] .home .active-mark .gear-clock{display:none}
+.home .filmstrip,.home .mobile-head,.home .quick-sections{background-color:var(--bg)}
+.home .thumb-title{font-weight:490}
+.home .thumb[aria-pressed=true] .mini{outline-color:var(--accent)}
+.home .thumb[aria-pressed=true] .thumb-title:before{border-left-color:var(--accent)}
+.home .kicker i,.home .progress:before{background-color:var(--metal)}
+.home .overline span{background-color:var(--metal)}
+.home .round{border-color:color-mix(in srgb,var(--metal) 65%,transparent);color:#fff}
+.home .action{background-color:color-mix(in srgb,#fff 78%,var(--metal));color:#171915}
+.home .action:hover{background-color:var(--metal)}
+.home .quick-sections a{color:var(--muted)}
+:root[data-mark=satelite] .home .quick-sections a:first-child,
+:root[data-mark=lastie] .home .quick-sections a:last-child{color:var(--accent)}
+.home .quick-sections .icon{color:currentColor}
+.home .kicker i{border-radius:0;transform:rotate(45deg)}
+.home .brand:focus-visible,.home button:focus-visible,.home a:focus-visible{outline-color:var(--accent)}
+.photo .signature .lettering{color:var(--ink)}
+body.photo #photo-viewer,.home #full-photo{
+  --accent:var(--metal);--ink:#f6f3eb;--dial-face:var(--shadow);
+  color:var(--ink);background-color:var(--shadow);
+}
+.photo #photo-viewer::before,.home #full-photo::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,#080909ed 16%,#08090961 70%,transparent);
+}
+.photo #photo-viewer>*{position:relative}
+.home #full-photo img{position:relative}
+.photo #photo-viewer .viewer-tools:first-child{border-bottom:1px solid color-mix(in srgb,var(--metal) 19%,transparent)}
+.photo #photo-viewer .viewer-tools:last-child{border-top:1px solid color-mix(in srgb,var(--metal) 19%,transparent)}
+.photo #photo-viewer button{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.photo #photo-viewer button:hover{border-color:var(--accent);background:#ffffff1a}
+.photo #photo-viewer #viewer-counter{color:var(--accent)}
+.photo .timepiece{width:clamp(115px,min(19vh,13.4vw),230px)}
+.photo .watch{padding:16px 0}
+@media(min-width:861px) and (max-height:880px){.photo .timepiece{width:clamp(102px,15vh,130px)}}
+@media(max-width:860px){.photo .timepiece{width:132px}}
+@media(max-width:860px) and (max-height:770px){.photo .timepiece{width:93px}.photo .watch{padding-block:10px}}
+@media(prefers-reduced-motion:no-preference){
+ .home,.photo,.home .rail,.photo .rail,.home .filmstrip,.home .mobile-head,.home .quick-sections,
+ .home .quick-sections a,.home .thumb-title,.home .active-mark,.home .overview-link,.home .action,
+ .home .round,.home .overline span,.home .kicker i,.home #full-photo,.photo #photo-viewer,
+ .photo #photo-viewer button,.photo #photo-viewer .viewer-tools,.photo .alloy,.photo .timepiece,
+ .photo #viewer-counter,.photo #viewer-original,.photo .spindle,.photo .chapter-head,
+ .photo .choices a,.photo figcaption b,.photo .horology,.photo .engraving,.photo .views button{
+   transition:color .45s ease,background-color .52s ease,border-color .45s ease,outline-color .45s ease;
+ }
+ .home .progress:before{transition:background-color .45s ease,width .28s}
+ .home .mini{transition:outline-color .45s ease, opacity .2s}
+}

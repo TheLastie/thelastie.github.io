@@ -1,18 +1,66 @@
-(()=>{
- const knownCisBrowserLanguages=/^(ru|be|kk|ky|uz|tg|hy|az)(-|$)/i;
- const cleanPath=path=>path.replace(/index\.html$/, '');
- const path=cleanPath(location.pathname);
- const isEnglish=path.startsWith('/en/');
- const originalPath=isEnglish?path.slice(3):path;
- const supported=['/','/photo/','/programming/'];
- const chosen=(()=>{try{return localStorage.getItem('lastie-language')}catch{return null}})();
- if(!chosen&&!isEnglish&&supported.includes(originalPath)){
-   const primary=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
-   if(!knownCisBrowserLanguages.test(primary)){const show=()=>{if(document.getElementById('lang-suggest'))return;const bar=document.createElement('div');bar.id='lang-suggest';bar.setAttribute('role','region');bar.setAttribute('aria-label','Language');bar.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:#24251f;color:#efeee8;border-radius:10px;font:14px/1.3 system-ui,sans-serif';const link=document.createElement('a');link.href='/en'+originalPath;link.lang='en';link.textContent='View this page in English';link.style.cssText='color:#d7ff79;font-weight:600';const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.style.cssText='min-width:44px;min-height:44px;background:none;border:0;color:inherit;font-size:22px';close.addEventListener('click',()=>{bar.remove();try{localStorage.setItem('lastie-language','ru')}catch{}});link.addEventListener('click',()=>{try{localStorage.setItem('lastie-language','en')}catch{}});bar.append(link,close);document.body.append(bar)};if(document.body)show();else document.addEventListener('DOMContentLoaded',show);}
- }
- document.addEventListener('click',event=>{
-   const link=event.target.closest('.language-switch');
-   if(!link)return;
-   try{localStorage.setItem('lastie-language',link.href.includes('/en/')?'en':'ru')}catch{}
- });
+(() => {
+  const panel = document.getElementById('rail');
+  const menu = document.getElementById('menu-open');
+  const close = document.getElementById('menu-close');
+  const shade = document.getElementById('shade');
+  const mobile = matchMedia('(max-width: 860px)');
+  const main = document.querySelector('main');
+  function openMenu(on, focus = true) {
+    document.body.classList.toggle('menu-open', on);
+    panel.inert = mobile.matches && !on;
+    shade.hidden = !on;
+    main.inert = on;
+    document.querySelector('.mobile-head').inert = on;
+    menu.setAttribute('aria-expanded', on);
+    if (focus) (on ? close : menu).focus();
+  }
+  openMenu(false, false);
+  mobile.addEventListener('change', () => openMenu(false, false));
+  menu.onclick = () => openMenu(true);
+  shade.onclick = close.onclick = () => openMenu(false);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !shade.hidden) openMenu(false);
+  });
+  const about = document.querySelector('#about');
+  document.querySelectorAll('[data-about]').forEach(button => button.onclick = () => {
+    if (!shade.hidden) openMenu(false);
+    about.showModal();
+  });
+  document.getElementById('close-about').onclick = () => about.close();
+  about.onclick = e => {
+    if (e.target !== about) return;
+    const rect = about.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) about.close();
+  };
+  const time = new Intl.DateTimeFormat('ru-RU', {timeZone:'Asia/Yekaterinburg',hour:'2-digit',minute:'2-digit'});
+  const render = () => document.querySelector('[data-time]').textContent = time.format(new Date());
+  render();
+  setInterval(render, 15000);
+
+  function sync() {
+    for (const link of document.querySelectorAll('.language-switch')) {
+      const url = new URL(link.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      link.href = url;
+    }
+  }
+  document.querySelectorAll('.language-switch').forEach(link => link.onclick = () => {
+    try { localStorage.setItem('lastie-language',link.lang); } catch {}
+  });
+  sync();
+  window.addEventListener('viewchange',sync);
+  window.addEventListener('hashchange',sync);
+  const links = [...document.querySelectorAll('.choices a')];
+  if (!links.length) return;
+  const query = new URLSearchParams(location.search);
+  const group = links.some(a=>a.dataset.group===query.get('group')) ? query.get('group') : 'all';
+  const work = document.querySelector('.prints, .project-grid');
+  if (group !== 'all') work.dataset.group = group;
+  for (const entry of work.children) entry.hidden = group !== 'all' && group !== entry.dataset.group;
+  document.querySelectorAll('.choices a, [data-section]').forEach(a => {
+    if ((a.dataset.group || a.dataset.section) === group) a.setAttribute('aria-current','true');
+  });
+  const count = document.querySelector('#total');
+  if (count) count.textContent = String(work.querySelectorAll('article:not([hidden])').length).padStart(2,'0');
 })();

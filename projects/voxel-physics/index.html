@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel Physics Lab — Модель прочности древесины на Rust | Lastie</title>
+<meta name="google-site-verification" content="L6vS60ta-8FroO0rqeeYn3WgUXNIAtUQ_voy6eboULU">
+<meta name="description" content="Воксельная модель древесины на Rust и wgpu. Михаил Бедрин сравнивает растяжение и сжатие вдоль и поперёк волокон на сетке из тысячи вокселей.">
+<meta name="author" content="Михаил Бедрин"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#101219">
+<meta name="geo.region" content="RU-BA"><meta name="geo.placename" content="Уфа, Республика Башкортостан">
+<link rel="canonical" href="https://lastie-folio.ru/projects/voxel-physics/">
+<link rel="alternate" hreflang="ru" href="https://lastie-folio.ru/projects/voxel-physics/"><link rel="alternate" hreflang="en" href="https://lastie-folio.ru/en/projects/voxel-physics/">
+<link rel="alternate" hreflang="x-default" href="https://lastie-folio.ru/projects/voxel-physics/">
+<meta property="og:url" content="https://lastie-folio.ru/projects/voxel-physics/"><meta property="og:title" content="Voxel Physics Lab — Модель прочности древесины на Rust | Lastie">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website">
+<meta property="og:description" content="Воксельная модель древесины на Rust и wgpu. Михаил Бедрин сравнивает растяжение и сжатие вдоль и поперёк волокон на сетке из тысячи вокселей."><meta property="og:image" content="https://lastie-folio.ru/projects/art/voxel-physics.webp">
+<meta property="og:site_name" content="Михаил Бедрин · Satelite &amp; Lastie">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:type" content="image/webp"><meta property="og:image:alt" content="Иллюстрация к проекту Voxel Physics Lab">
+<meta property="og:image:width" content="1304"><meta property="og:image:height" content="726">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voxel Physics Lab — Модель прочности древесины на Rust | Lastie"><meta name="twitter:description" content="Воксельная модель древесины на Rust и wgpu. Михаил Бедрин сравнивает растяжение и сжатие вдоль и поперёк волокон на сетке из тысячи вокселей.">
+<meta name="twitter:image" content="https://lastie-folio.ru/projects/art/voxel-physics.webp"><meta name="twitter:image:alt" content="Иллюстрация к проекту Voxel Physics Lab">
+<link rel="icon" href="/lastie.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/folio.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://lastie-folio.ru/#mikhail-bedrin","name":"Михаил Бедрин","alternateName":["Satelite","Lastie"],"jobTitle":["Фотограф","Разработчик"],"address":{"@type":"PostalAddress","addressLocality":"Уфа","addressRegion":"Республика Башкортостан","addressCountry":"RU"},"url":"https://lastie-folio.ru/","sameAs":["https://github.com/TheLastie","https://vk.ru/satelitus","https://t.me/satelitus","https://t.me/MainBurns","https://x.com/Satelituss"]},{"@type":"WebSite","@id":"https://lastie-folio.ru/#website","url":"https://lastie-folio.ru/","name":"Михаил Бедрин","alternateName":"Satelite & Lastie","inLanguage":["ru","en"],"publisher":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"}},{"@type":"WebPage","@id":"https://lastie-folio.ru/projects/voxel-physics/#page","url":"https://lastie-folio.ru/projects/voxel-physics/","name":"Voxel Physics Lab — Модель прочности древесины на Rust | Lastie","description":"Воксельная модель древесины на Rust и wgpu. Михаил Бедрин сравнивает растяжение и сжатие вдоль и поперёк волокон на сетке из тысячи вокселей.","inLanguage":"ru","author":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"},"isPartOf":{"@id":"https://lastie-folio.ru/#website"},"image":"https://lastie-folio.ru/projects/art/voxel-physics.webp","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://lastie-folio.ru/projects/voxel-physics/#code","name":"Voxel Physics Lab","codeRepository":"https://github.com/TheLastie/Voxel-sim","programmingLanguage":"Rust","image":"https://lastie-folio.ru/projects/art/voxel-physics.webp","author":{"@id":"https://lastie-folio.ru/#mikhail-bedrin"},"description":"Как меняется прочность модели древесины, если повернуть волокна?"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://lastie-folio.ru/"},{"@type":"ListItem","position":2,"name":"Разработка","item":"https://lastie-folio.ru/programming/"},{"@type":"ListItem","position":3,"name":"Voxel Physics Lab","item":"https://lastie-folio.ru/projects/voxel-physics/"}]}}]}</script>
+<script defer src="/language.js?v=4"></script>
+</head>
+<body class="programming">
+<a href="#main" class="skip">К содержимому</a>
+<header class="mobile-head"><a class="brand" href="/"><img data-lastie class="monogram" src="/lastie.svg" width="102" height="116" alt="" aria-hidden="true"><span>Михаил Бедрин</span></a><span><a class="language-switch" href="/en/projects/voxel-physics/" lang="en">EN</a><button type="button" id="menu-open" aria-label="Меню" title="Меню" aria-controls="rail" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button></span></header>
+<div id="shade" hidden></div>
+<aside id="rail" class="rail" aria-label="Навигация">
+ <div class="identity"><a class="brand" href="/"><img data-lastie class="monogram" src="/lastie.svg" width="102" height="116" alt="" aria-hidden="true"><span>Михаил<br>Бедрин</span></a><button type="button" id="menu-close" aria-label="Закрыть" title="Закрыть" ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <p>Фотограф и разработчик</p><div class="location"><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg> Уфа<span>·</span><time data-time></time></div></div>
+ <nav class="sections">
+  <a class="overview-link" href="/">Избранное</a>
+  <div class="chapter"><a class="chapter-head" href="/photo/">Фотография<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="topics"><a href="/photo/?group=animals" data-section="animals"><span>Животные</span><small>03</small></a><a href="/photo/?group=city" data-section="city"><span>Город</span><small>02</small></a><a href="/photo/?group=woods" data-section="woods"><span>Детали леса</span><small>02</small></a></div></div>
+  <div class="chapter"><a class="chapter-head" href="/programming/" aria-current="page">Разработка<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="topics"><a href="/programming/?group=web" data-section="web"><span>Веб-приложения</span><small>03</small></a><a href="/programming/?group=research" data-section="research"><span>Инженерные проекты</span><small>02</small></a></div></div>
+ </nav>
+ <div class="rail-end">
+  <button type="button" class="about-button" data-about>Обо мне и контакты<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  <div class="socials"><a href="https://t.me/MainBurns" aria-label="Telegram" target="_blank" rel="noopener"><svg class="icon telegram" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 22 3l-4 18-7-5-4 3v-6l11-7L9 14l2 2"/></svg></a>
+   <a href="https://vk.ru/satelitus" target="_blank" rel="noopener" aria-label="VK">VK</a>
+   <a href="https://github.com/TheLastie" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-3.1.9-4-1.1-4-1.1-.6-1.6-1.6-2-1.6-2M15 22v-3.7c0-1-.3-1.6-.7-2 3.2-.4 6.7-1.6 6.7-7a5.6 5.6 0 0 0-1.5-3.9c.2-.5.7-1.9-.2-3.9 0 0-1.2-.4-4.1 1.5a15 15 0 0 0-6.4 0c-2.9-1.9-4.1-1.5-4.1-1.5-.9 2-.4 3.4-.2 3.9A5.6 5.6 0 0 0 3 9.3c0 5.4 3.5 6.6 6.7 7-.4.4-.7 1-.7 2v1.5"/></svg></a>
+   <a href="https://x.com/Satelituss" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+   <div class="langs"><b>RU</b><span>/</span><a class="language-switch" href="/en/projects/voxel-physics/" lang="en">EN</a></div>
+  </div>
+ </div>
+</aside>
+<dialog id="about" aria-labelledby="about-title">
+ <button type="button" id="close-about" aria-label="Закрыть" title="Закрыть" ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <div class="about-image"></div>
+ <div class="about-copy"><h2 id="about-title">Михаил Бедрин</h2>
+  <p>Живу в Уфе. Под именем Satelite снимаю город, животных и леса Башкортостана. Как Lastie пишу приложения и инструменты для работы с графикой.</p>
+  <a href="https://t.me/satelitus" target="_blank" rel="noopener">Обсудить съёмку <span>@satelitus <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+  <a href="https://t.me/MainBurns" target="_blank" rel="noopener">Обсудить разработку <span>@MainBurns <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+ </div>
+</dialog>
+<main class="case" id="main">
+ <div class="case-top"><a href="/programming/"><svg class="icon prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Все проекты</a><span>02 / 05</span></div>
+ <section class="case-hero">
+   <div class="case-copy">
+    <div class="kicker">Физика материалов</div><h1>Voxel Physics Lab</h1>
+    <p>Как меняется прочность модели древесины, если повернуть волокна?</p><div class="tags"><span>Rust</span><span>wgpu</span><span>winit</span></div>
+    <div class="actions"><a href="https://github.com/TheLastie/Voxel-sim" target="_blank" rel="noopener" class="details">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+   </div>
+   <div class="case-art"><div class="art voxel-physics" aria-hidden="true"><canvas data-lattice width="960" height="620"></canvas></div></div>
+ </section>
+ <section class="case-content"><div class="reading"><div><h2>Как устроено</h2><p>Модель состоит из вокселей со связями между соседями. У каждого участка есть направление волокон. От него зависят жёсткость и предел нагрузки каждой связи.</p></div><div><h2>Результат</h2><p>В тесте на сетке 10 × 10 × 10 отношение усилий вдоль и поперёк волокон составило 39,46 при растяжении и 32,54 при сжатии. Условия и параметры опыта приведены в репозитории.</p></div><div><h2>Ограничения</h2><p>Это результаты численной модели с заданными параметрами. Для сравнения с конкретной породой дерева нужна калибровка.</p></div></div><div class="exhibit"><figure><img src="/voxel-capture.gif" alt="Запись эксперимента"><figcaption>Запись раннего эксперимента со столкновением двух объектов</figcaption></figure></div></section>
+ <nav class="adjacent" aria-label="Другие проекты">
+  <a href="/projects/photo-terrain/"><svg class="icon prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Photo Terrain</a>
+  <a href="/projects/levelseed/">LevelSeed<svg class="icon next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </nav><footer><span>© Михаил Бедрин · 2026</span><button type="button" data-about>Контакты <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></footer>
+</main><script defer src="/art.js"></script></body></html>

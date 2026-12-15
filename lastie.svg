@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 102 116" role="img" aria-labelledby="name">
+ <title id="name">Lastie</title>
+ <defs>
+  <linearGradient id="edge" x1="13%" y1="0%" x2="24%" y2="100%">
+   <stop stop-color="#b9d1ff"/><stop offset=".07" stop-color="#577cff"/>
+   <stop offset=".19" stop-color="#253dcc"/><stop offset=".36" stop-color="#11186f"/>
+   <stop offset=".47" stop-color="#2841db"/><stop offset=".6" stop-color="#91b8ff"/>
+   <stop offset=".71" stop-color="#455fff"/><stop offset=".85" stop-color="#0b126d"/>
+   <stop offset="1" stop-color="#242bba"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="2%" y1="4%" x2="95%" y2="98%">
+   <stop stop-color="#a4c6ff"/><stop offset=".065" stop-color="#426aff"/>
+   <stop offset=".21" stop-color="#2036ed"/><stop offset=".39" stop-color="#0c1a8d"/>
+   <stop offset=".53" stop-color="#081045"/><stop offset=".67" stop-color="#162aa8"/>
+   <stop offset=".81" stop-color="#2955ff"/><stop offset=".95" stop-color="#899fff"/>
+   <stop offset="1" stop-color="#2831e7"/>
+  </linearGradient>
+  <linearGradient id="shine" x2="0" y2="100%">
+   <stop stop-color="#d5f3ff"/><stop offset=".34" stop-color="#5a72ff"/>
+   <stop offset=".5" stop-color="#bfcaff"/><stop offset=".75" stop-color="#596ffc"/>
+   <stop offset="1" stop-color="#b3a5ff"/>
+  </linearGradient>
+  <path id="letter" d="M8 5H30Q34 5 34 9V57Q34 69 47 69H78Q82 69 82 73V94Q82 98 78 98H44Q4 98 4 60V9Q4 5 8 5Z"/>
+ </defs>
+ <g transform="matrix(.96 .202 -.092 .92 6 8.5)" stroke="url(#shine)" stroke-linejoin="round" fill="url(#edge)">
+  <use href="#letter" x="14" y="-13" stroke-width="1.25"/>
+  <use href="#letter" x="12" y="-11" stroke-width=".34"/>
+  <use href="#letter" x="10" y="-9" stroke-width=".34"/>
+  <use href="#letter" x="8" y="-7" stroke-width=".34"/>
+  <use href="#letter" x="6" y="-5" stroke-width=".34"/>
+  <use href="#letter" x="4" y="-3" stroke-width=".34"/>
+  <use href="#letter" x="2" y="-1.5" stroke-width=".34"/>
+  <use href="#letter" fill="url(#glass)" stroke-width="1.4"/>
+  <use href="#letter" fill="none" stroke-width="4" opacity=".14"/>
+ </g>
+</svg>
